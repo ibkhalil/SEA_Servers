@@ -1,3 +1,56 @@
-﻿.vs/nbin/nobj/n*.usern*.suon.idea/npublish/
+﻿# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Visual Studio user-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet Packages
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# ReSharper
+.resharper
+*.DotSettings.user
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Local user files
+launchSettings.json
+appsettings.local.json
 appsettings.*.json
-/.vs/SEA_Servers/FileContentIndex/ef51465a-8551-4b45-ade1-72bd6b8aad68.vsidx
+
+# Test Results
+TestResults/
+*.trx
+
+# OS files
+.DS_Store
+Thumbs.db
