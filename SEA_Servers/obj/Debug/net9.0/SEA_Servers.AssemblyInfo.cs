@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SEA_Servers")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+296dde1e612790d5220c025ac24f07b44052334c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+efe6a84d4b4d6bab5eed707c3536a0ab3174b780")]
 [assembly: System.Reflection.AssemblyProductAttribute("SEA_Servers")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SEA_Servers")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
