@@ -1,0 +1,137 @@
+﻿@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@inject SEA_Servers.Models.ApplicationDbContext _context
+@{
+    // 1. Retrieve the user's email from the claims (This is small and safe)
+    var userEmail = User.FindFirstValue(ClaimTypes.Email);
+
+    // 2. Fetch the photo from the database using the email
+    // FIXED: AsNoTracking must come BEFORE Select
+    string? userPhotoBase64 = null;
+    if (!string.IsNullOrEmpty(userEmail))
+    {
+        userPhotoBase64 = await _context.Users
+            .AsNoTracking()
+            .Where(u => u.UserEmail == userEmail)
+            .Select(u => u.PhotoBase64)
+            .FirstOrDefaultAsync();
+    }
+
+    var userDisplayName = User.FindFirst(ClaimTypes.Name)?.Value ?? User.Identity?.Name ?? "User";
+
+    // Pass the photo data to the partial view
+    ViewData["UserPhotoBase64"] = userPhotoBase64;
+    ViewData["UserDisplayName"] = userDisplayName;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SEA_Servers</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="~/css/StyleSheet.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+
+    <style>
+        .navbar-custom {
+            background-color: #7d3c98;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            border: none;
+            border-radius: 0;
+        }
+
+            .navbar-custom .navbar-brand {
+                color: #ffffff !important;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .navbar-custom .navbar-nav .nav-link {
+                color: #e0e0e0 !important;
+                font-weight: 500;
+                padding: 0.75rem 1rem !important;
+                transition: color 0.2s ease-in-out;
+            }
+
+                .navbar-custom .navbar-nav .nav-link:hover {
+                    color: #ffffff !important;
+                    background-color: rgba(255, 255, 255, 0.1);
+                }
+
+            .navbar-custom .dropdown-menu {
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,.1);
+                margin-top: 0.5rem;
+            }
+
+            .navbar-custom .dropdown-item:hover {
+                background-color: #f8f9fa;
+            }
+
+        .footer-custom {
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            padding: 1rem 0;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-page="/Index">
+                    <img src="~/images/stc-logo.png"
+                         alt="STC Logo"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/40/7d3c98/FFFFFF?text=STC';"
+                         style="height: 40px; width: auto;" />
+                    <span>SEA Servers</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="nav-link" asp-page="/Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Servers/Index">My Servers</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Servers/Assign">Update Ownership</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Servers/Report">Ownership Report</a></li>
+                    </ul>
+
+                    @* Render the login partial - it will read from ViewData *@
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-custom">
+        <div class="container text-center text-md-start">
+            &copy; 2026 - SEA_Servers - <a asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

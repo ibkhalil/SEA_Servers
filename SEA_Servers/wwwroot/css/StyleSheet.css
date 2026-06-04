@@ -1,0 +1,350 @@
+﻿/* RESET STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ol {
+    list-style: none;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fff;
+    color: #000;
+    line-height: 1.6;
+    padding-top: 60px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.rectangle {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* LEVEL-1 (SEA) */
+.level-1 {
+    width: 50%;
+    margin: 0 auto 40px;
+    background-color: #00BFA5;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+    .level-1::before {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 20px;
+        background: black;
+    }
+
+/* LEVEL-2 WRAPPER (All GMs in One Row) */
+.level-2-wrapper {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-top: 40px;
+    position: relative;
+    scroll-behavior: smooth;
+}
+
+.gm-column {
+    flex: 0 0 calc(16% - 15px); /* 6 per row */
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* LEVEL-2 (GM Button Style) */
+.level-2 {
+    background-color: var(--gray-light);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    border: 1px solid var(--gray-medium);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+    .level-2:hover {
+        background-color: #e9f7ef; /* STC light turquoise hover */
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .level-2:active {
+        transform: translateY(0);
+        background-color: #d4f1e3;
+    }
+
+    .level-2::before {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 20px;
+        background: black;
+    }
+
+/* LEVEL-3 WRAPPER (Vertical DIR Column under each GM) */
+.level-3-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 90%;
+    margin-top: 20px;
+}
+
+/* LEVEL-3 (DIR Button Style) */
+.level-3 {
+    background-color: #df98f5; /*var(--color-medium); */
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--black);
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+    .level-3:hover {
+        background-color: #e5c2f2;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .level-3:active {
+        transform: translateY(0);
+        background-color: #e1e1e1;
+    }
+
+    .level-3::before {
+        content: '';
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 20px;
+        background: black;
+    }
+
+/* LEVEL-4 WRAPPER (SMs under each DIR) */
+.level-4-wrapper {
+    width: 90%;
+    margin-left: auto;
+    position: relative;
+}
+
+    .level-4-wrapper li + li {
+        margin-top: 12px;
+    }
+
+    .level-4-wrapper > li {
+        position: relative;
+    }
+
+/* LEVEL-4 (SM) */
+.level-4 {
+    position: relative;
+    background-color: var(--gray-light);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--black);
+    font-weight: normal;
+}
+
+    .level-4::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 2px;
+        background-color: var(--black);
+    }
+
+/* CONNECTION LINES */
+.level-2-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: black;
+}
+
+.gm-column::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: black;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 1000px) {
+    .gm-column {
+        flex: 0 0 calc(30% - 15px); /* 3 per row */
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .level-1, .level-2 {
+        width: 100%;
+    }
+
+        .level-1::before,
+        .gm-column::before,
+        .level-2-wrapper::before {
+            display: none;
+        }
+
+    .level-2-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+        .level-2-wrapper > li:not(:first-child) {
+            margin-top: 30px;
+        }
+}
+
+#idListServers th,
+#idListServers td {
+    white-space: nowrap;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.user-profile-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile-img,
+.user-initials-fallback {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+    flex-shrink: 0;
+}
+
+.user-profile-img {
+    object-fit: cover;
+}
+
+.user-initials-fallback {
+    background-color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    display: none;
+}
+
+.user-info-text {
+    display: flex;
+    flex-direction: column;
+}
+
+    .user-info-text .user-name {
+        font-weight: bold;
+        margin-bottom: 0;
+    }
+
+    .user-info-text .user-email {
+        font-size: 0.85em;
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+/* Add these styles to your existing <style> section */
+
+/* Loading state for checkboxes */
+.form-check-input.updating {
+    opacity: 0.6;
+    cursor: wait !important;
+}
+
+/* Success flash animation */
+.form-check-input.success-flash {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+    transition: all 0.3s ease;
+}
+
+/* Hover effects for checkboxes */
+.form-check-input:hover:not(:disabled) {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+/* Disabled state */
+.form-check-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Custom checkbox styling (optional) */
+.dismantled-checkbox:checked {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.inactive-checkbox:checked {
+    background-color: #ffc107;
+    border-color: #ffc107;
+}
+
+/* Loading spinner for checkboxes (advanced option) */
+.form-check-input.updating::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    border: 2px solid transparent;
+    border-top-color: #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}

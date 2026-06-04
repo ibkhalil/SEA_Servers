@@ -1,0 +1,160 @@
+﻿@page
+@model SEA_Servers.Pages.Servers.CreateModel
+@{
+    ViewData["Title"] = "Create Server";
+}
+
+<h2 class="text-center mb-3">New Server</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>@Model.errorMessage</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>@Model.successMessage</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<form method="post">
+    <div class="row g-2 mb-3">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    SEA Server Details
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA IP *</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="SEAServerDto.SEA_IP" placeholder="e.g., 192.168.1.10">
+                            <span asp-validation-for="SEAServerDto.SEA_IP" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA APPLICATIONS *</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="SEAServerDto.SEA_APPLICATIONS" placeholder="e.g., WebApp, DB">
+                            <span asp-validation-for="SEAServerDto.SEA_APPLICATIONS" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    @* --- GD/DIR/SM SELECTION WITH EMAILS --- *@
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA GD *</label>
+                        <div class="col-sm-8">
+                            <input class="form-control-plaintext" asp-for="SEAServerDto.SEA_GD" readonly />
+                            <span asp-validation-for="SEAServerDto.SEA_GD" class="text-danger"></span>
+                            <small class="form-text text-muted">Populated from login. Read-only.</small>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA DIR *</label>
+                        <div class="col-sm-8">
+                            <input class="form-control-plaintext" asp-for="SEAServerDto.SEA_DIR" readonly />
+                            <span asp-validation-for="SEAServerDto.SEA_DIR" class="text-danger"></span>
+                            <small class="form-text text-muted">Populated from login. Read-only.</small>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA DIR Email</label>
+                        <div class="col-sm-8">
+                            <input class="form-control-plaintext" type="email" asp-for="SEAServerDto.SEA_DIR_Email" readonly />
+                            <span asp-validation-for="SEAServerDto.SEA_DIR_Email" class="text-danger"></span>
+                            <small class="form-text text-muted">Populated from login. Read-only.</small>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA SM *</label>
+                        <div class="col-sm-8">
+                            <input class="form-control-plaintext" asp-for="SEAServerDto.SEA_SM" readonly />
+                            <span asp-validation-for="SEAServerDto.SEA_SM" class="text-danger"></span>
+                            <small class="form-text text-muted">Populated from login. Read-only.</small>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA SM Email</label>
+                        <div class="col-sm-8">
+                            <input class="form-control-plaintext" type="email" asp-for="SEAServerDto.SEA_SM_Email" readonly />
+                            <span asp-validation-for="SEAServerDto.SEA_SM_Email" class="text-danger"></span>
+                            <small class="form-text text-muted">Populated from login. Read-only.</small>
+                        </div>
+                    </div>
+                    @* --- END GD/DIR/SM SELECTION --- *@
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    SEA Server Access Configuration & App Metadata
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA USERS</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="SEAServerDto.SEA_USERS" placeholder="e.g., user1, user2">
+                            <span asp-validation-for="SEAServerDto.SEA_USERS" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA APPDB</label>
+                        <div class="col-sm-8">
+                            <input class="form-control" asp-for="SEAServerDto.SEA_APPDB" placeholder="e.g., AppDbName">
+                            <span asp-validation-for="SEAServerDto.SEA_APPDB" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">SEA COMMENT</label>
+                        <div class="col-sm-8">
+                            <textarea class="form-control" asp-for="SEAServerDto.SEA_COMMENT" rows="3" placeholder="Additional notes..."></textarea>
+                            <span asp-validation-for="SEAServerDto.SEA_COMMENT" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-4 col-form-label">Server Type *</label>
+                        <div class="col-sm-8">
+                            <select class="form-select" asp-for="SEAServerDto.ServerType">
+                                <option value="">Select Server Type</option>
+                                <option value="Physical">Physical</option>
+                                <option value="Virtual">Virtual</option> @* Corrected spelling *@
+                            </select>
+                            <span asp-validation-for="SEAServerDto.ServerType" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    @* <div class="row mb-3"> *@
+                    @*     <label class="col-sm-4 col-form-label">Delegate Email</label> *@
+                    @*     <div class="col-sm-8"> *@
+                    @*         <input class="form-control" type="email" asp-for="SEAServerDto.SEA_Delegate_Email" placeholder="e.g., delegate@example.com" /> *@
+                    @*         <span asp-validation-for="SEAServerDto.SEA_Delegate_Email" class="text-danger"></span> *@
+                    @*     </div> *@
+                    @* </div> *@
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <button type="submit" class="btn btn-primary me-2">Submit</button>
+        <a class="btn btn-outline-primary" asp-page="/Servers/Index" role="button">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+@* No complex JavaScript needed for Create as GD/DIR/SM are read-only *@
+}

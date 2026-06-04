@@ -1,0 +1,1009 @@
+﻿/* ===== SCOPED ORGANIZATION CHART STYLES ===== */
+/* These styles apply only within #container */
+
+/* --- Base Resets (Scoped) --- */
+#container *,
+#container *:before,
+#container *:after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Layout Containers (Scoped) --- */
+#container {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+    /* --- Organization Chart Core Styles (Scoped) --- */
+    #container ol.static-org-chart,
+    #container ol.static-org-chart ol,
+    #container ol.static-org-chart li,
+    #container ol.static-org-chart li > div {
+        position: relative;
+    }
+
+        #container ol.static-org-chart,
+        #container ol.static-org-chart ol {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+    #container ol.static-org-chart {
+        text-align: center;
+        padding: 40px 0; /* Increased padding */
+        margin: 0 auto;
+        width: fit-content;
+    }
+
+        #container ol.static-org-chart ol {
+            padding-top: 0;
+        }
+
+            /* --- Connection Lines (Scoped) - Darker Green --- */
+            #container ol.static-org-chart ol:after,
+            #container ol.static-org-chart li:before,
+            #container ol.static-org-chart li:after,
+            #container ol.static-org-chart > li > div:before,
+            #container ol.static-org-chart > li > div:after {
+                /* background-color: #4CAF50; */ /* Original Green */
+                background-color: #2E7D32; /* Darker, more professional green */
+                content: '';
+                position: absolute;
+            }
+
+            #container ol.static-org-chart ol > li {
+                padding: 1em 0 0 1em;
+            }
+
+        /* --- Primary Connections (Scoped) --- */
+        #container ol.static-org-chart > li ol:before {
+            height: 1em;
+            left: 50%;
+            top: 0;
+            width: 3px;
+            transform: translateX(-50%);
+        }
+
+        #container ol.static-org-chart > li ol:after {
+            height: 3px;
+            left: 3px;
+            top: 1em;
+            width: 50%;
+        }
+
+        #container ol.static-org-chart > li ol > li:not(:last-of-type):before {
+            height: 3px;
+            left: 0;
+            top: 2em;
+            width: 1em;
+        }
+
+        #container ol.static-org-chart > li ol > li:not(:last-of-type):after {
+            height: 105%;
+            left: 0;
+            top: 0;
+            width: 3px;
+        }
+
+        #container ol.static-org-chart > li ol > li:last-of-type:before {
+            height: 3px;
+            left: 0;
+            top: 2em;
+            width: 1em;
+        }
+
+        #container ol.static-org-chart > li ol > li:last-of-type:after {
+            height: 2em;
+            left: 0;
+            top: 0;
+            width: 3px;
+        }
+
+        /* --- Staff Card Container (Scoped) --- */
+        #container ol.static-org-chart > li > div {
+            margin-left: 1em;
+        }
+
+            #container ol.static-org-chart > li > div:before {
+                bottom: 2em;
+                height: 3px;
+                left: -1em;
+                width: 1em;
+            }
+
+            #container ol.static-org-chart > li > div:first-of-type:after {
+                bottom: 0;
+                height: 2em;
+                left: -1em;
+                width: 3px;
+            }
+
+            #container ol.static-org-chart > li > div + div {
+                margin-top: 1em;
+            }
+
+                #container ol.static-org-chart > li > div + div:after {
+                    height: calc(100% + 1em);
+                    right: -1em;
+                    top: -1em;
+                    width: 3px;
+                }
+
+        /* --- Secondary Structure Adjustments (Scoped) --- */
+        #container ol.static-org-chart > li > ol:before {
+            left: 0;
+            right: inherit;
+        }
+
+        #container ol.static-org-chart > li > ol:after {
+            left: 0;
+            width: 100%;
+        }
+
+        #container ol.static-org-chart > li #first:after {
+            width: 0%;
+        }
+
+        #container ol.static-org-chart #second:after {
+            width: 0%;
+        }
+
+        /* --- Adjust line connecting top card to #second --- */
+        #container ol.static-org-chart #second:before {
+            /* height: 4em !important; */
+            /* top: -3em !important; */
+            /* Use more specific rule below to override */
+        }
+
+        #container ol.static-org-chart > li > ol#second:before {
+            content: '';
+            position: absolute;
+            /* Reduced height and adjusted top */
+            height: 1.5em !important; /* Shorter line */
+            top: -1.5em !important; /* Negative height */
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 3px !important;
+            /* background-color: #4CAF50; */ /* Original */
+            background-color: #2E7D32 !important; /* Match darker green */
+            z-index: 1;
+        }
+
+        /* --- Staff Card Styles (Scoped) - Enhanced --- */
+        #container ol.static-org-chart .staff_card {
+            width: 260px !important;
+            min-width: 260px !important;
+            /* Refined shadow */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+            border-radius: 8px; /* Slightly less rounded */
+            overflow: hidden;
+            background: #ffffff;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slightly faster transition */
+            margin: 0 auto 20px;
+            /* Subtler border */
+            border: 1px solid #e9ecef;
+        }
+
+            #container ol.static-org-chart .staff_card:hover {
+                transform: translateY(-3px); /* Slightly less lift */
+                /* Refined shadow on hover */
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+            }
+
+        /* --- Staff Title (Scoped) - Darker Blue --- */
+        #container ol.static-org-chart .staff_title {
+            height: 50px;
+            text-align: center;
+            /* background-color: #000053; */ /* Original Dark Blue */
+            background-color: #003366; /* Match navbar dark blue */
+            color: #FFF;
+            padding: 5px 8px !important;
+            font-weight: 600; /* Bolder title text */
+            font-size: 12px !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            line-height: 1.3 !important; /* Adjusted line height */
+            display: flex !important; /* Use flex for centering */
+            align-items: center !important; /* Center vertically */
+            justify-content: center !important; /* Center horizontally */
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* --- Top Staff Title Enhancement --- */
+        #container ol.static-org-chart > li:first-child > .staff_card > .staff_title {
+            font-size: 15px !important; /* Slightly larger font */
+            font-weight: 700 !important; /* Bolder */
+            height: auto;
+            min-height: 65px; /* Slightly taller */
+            padding: 12px 15px !important; /* More padding */
+        }
+
+
+        /* --- Staff Info (Scoped) --- */
+        #container ol.static-org-chart .staff_info {
+            height: 100px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        #container ol.static-org-chart .staff_image {
+            width: 35%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            #container ol.static-org-chart .staff_image img {
+                border-radius: 50%;
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                /* Softer border color */
+                border: 2px solid #dee2e6;
+                /* Refined shadow */
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+        #container ol.static-org-chart .staff_name_container {
+            width: 65%;
+            padding-left: 15px;
+        }
+
+        #container ol.static-org-chart .staff_name_label {
+            color: #003366; /* Match dark blue */
+            font-size: 17px; /* Slightly smaller */
+            font-weight: 700;
+            margin-bottom: 7px; /* Slightly less margin */
+            text-transform: uppercase;
+            letter-spacing: 0.5px; /* Slightly less spacing */
+        }
+
+        #container ol.static-org-chart .staff_name {
+            font-size: 14px; /* Slightly smaller */
+            color: #495057; /* Darker gray for name */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+        }
+
+    /* --- Staff Details (Scoped) - Enhanced --- */
+    #container .staff_details {
+        font-size: 13px;
+        text-align: center;
+        margin: 10px 15px;
+        padding: 10px;
+        background-color: #f1f8ff;
+        border-radius: 6px;
+        border-left: 4px solid #4CAF50;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        display: flex; /* Use flexbox for alignment */
+        justify-content: space-between; /* Space out the person name and IP count */
+        align-items: center; /* Vertically center content */
+        gap: 10px; /* Add spacing between items */
+        min-width: 200px; /* Ensure minimum width for visibility */
+    }
+
+        #container .staff_details .staff_person,
+        #container .staff_details .staff_ip {
+            white-space: nowrap; /* Prevent wrapping */
+            overflow: hidden; /* Hide overflowing text */
+            text-overflow: ellipsis; /* Add ellipsis for long names */
+            margin: 3px 0;
+            transition: all 0.3s ease; /* Smooth transition on hover */
+        }
+        #container .staff_details .staff_person:hover,
+        #container .staff_details .staff_ip:hover {
+            white-space: normal; /* Allow wrapping on hover */
+            overflow: visible; /* Show full text on hover */
+            max-width: 100%; /* Ensure text wraps within container */
+        }
+
+        #container .staff_details .staff_person {
+            font-weight: 600;
+            color: #003366;
+            font-size: 14px; /* Slightly larger font size */
+        }
+
+        #container .staff_details .staff_ip {
+            color: #666;
+            font-size: 13px;
+        }
+
+    /* --- Secondary Items Styling (Scoped) - Enhanced --- */
+    #container ol.static-org-chart #second > li > div:not(:first-child) {
+        height: 70px;
+        width: 260px;
+        /* background-color: #f5f9ff; */ /* Original light blue */
+        background-color: #e9f7fe; /* Slightly different light blue */
+        color: #003366; /* Match dark blue */
+        font-size: 14px; /* Slightly smaller */
+        font-weight: 500;
+        /* Refined shadow */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        margin: 7px auto 12px auto; /* Adjusted margins */
+        border-radius: 6px; /* Slightly less rounded */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease; /* Slightly faster */
+        /* Subtler border */
+        border: 1px solid #d1e7f5;
+    }
+
+        #container ol.static-org-chart #second > li > div:not(:first-child):hover {
+            /* background-color: #e3f2fd; */ /* Original hover */
+            background-color: #d1e7f5; /* Match border color for hover */
+            /* Refined shadow on hover */
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+            transform: translateX(4px); /* Slightly less movement */
+        }
+
+    /* --- Spacing (Scoped) --- */
+    #container ol.static-org-chart .staff_card + div {
+        margin-top: 12px;
+    }
+
+    /* --- Center the top-level title (Scoped) - Already good --- */
+    #container ol.static-org-chart > li:first-child {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 35px; /* Slightly more space */
+        width: 100%;
+    }
+
+        #container ol.static-org-chart > li:first-child > .staff_card {
+            margin: 0 auto 30px auto;
+            position: relative;
+            width: 100%;
+            max-width: fit-content;
+        }
+
+/* --- Media Queries for Responsive Design (Scoped) - Minor Adjustments --- */
+@media only screen and ( min-width: 75em ) {
+    /* Adjust line for large screens if needed */
+    #container ol.static-org-chart > li > ol#second:before {
+        height: 2em !important; /* Adjust for large screen */
+        top: -2em !important;
+        /* left: 50% !important; */
+        /* transform: translateX(-50%) !important; */
+        /* width: 3px !important; */
+        /* background-color: #2E7D32 !important; */
+    }
+
+    #container ol.static-org-chart {
+        margin-left: -1em;
+        margin-right: -1em;
+    }
+
+        /* --- Primary (Large Screen Layout) --- */
+        #container ol.static-org-chart > li > div {
+            display: inline-block;
+            float: none;
+            margin: 0 1em 1em 1em;
+            vertical-align: bottom;
+        }
+
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(2),
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(2) ~ div {
+                width: calc((100% / 2) - 2em - 4px);
+            }
+
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(3),
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(3) ~ div {
+                width: calc((100% / 3) - 2em - 4px);
+            }
+
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(4),
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(4) ~ div {
+                width: calc((100% / 4) - 2em - 4px);
+            }
+
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(5),
+            #container ol.static-org-chart > li > div:first-of-type:nth-last-of-type(5) ~ div {
+                width: calc((100% / 5) - 2em - 4px);
+            }
+
+            #container ol.static-org-chart > li > div:before,
+            #container ol.static-org-chart > li > div:after {
+                bottom: -1em !important;
+                top: inherit !important;
+            }
+
+            #container ol.static-org-chart > li > div:before {
+                height: 1em !important;
+                left: 50% !important;
+                width: 3px !important;
+                transform: translateX(-50%) !important;
+            }
+
+            #container ol.static-org-chart > li > div:only-of-type:after {
+                display: none;
+            }
+
+            #container ol.static-org-chart > li > div:first-of-type:not(:only-of-type):after,
+            #container ol.static-org-chart > li > div:last-of-type:not(:only-of-type):after {
+                bottom: -1em;
+                height: 3px;
+                width: calc(50% + 1em + 3px);
+            }
+
+            #container ol.static-org-chart > li > div:first-of-type:not(:only-of-type):after {
+                left: calc(50% + 3px);
+            }
+
+            #container ol.static-org-chart > li > div:last-of-type:not(:only-of-type):after {
+                left: calc(-1em - 3px);
+            }
+
+            #container ol.static-org-chart > li > div + div:not(:last-of-type):after {
+                height: 3px;
+                left: -2em;
+                width: calc(100% + 4em);
+            }
+
+        /* --- Secondary (Large Screen Layout) --- */
+        #container ol.static-org-chart > li > ol {
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+            #container ol.static-org-chart > li > ol:before,
+            #container ol.static-org-chart > li > ol > li:before {
+                height: 1em !important;
+                left: 50% !important;
+                top: 0 !important;
+                width: 3px !important;
+                transform: translateX(-50%) !important;
+            }
+
+            #container ol.static-org-chart > li > ol:after {
+                display: none;
+            }
+
+            #container ol.static-org-chart > li > ol > li {
+                flex-grow: 1;
+                padding-left: 1em;
+                padding-right: 1em;
+                padding-top: 1em;
+            }
+
+                #container ol.static-org-chart > li > ol > li:only-of-type {
+                    padding-top: 0;
+                }
+
+                    #container ol.static-org-chart > li > ol > li:only-of-type:before,
+                    #container ol.static-org-chart > li > ol > li:only-of-type:after {
+                        display: none;
+                    }
+
+                #container ol.static-org-chart > li > ol > li:first-of-type:not(:only-of-type):after,
+                #container ol.static-org-chart > li > ol > li:last-of-type:not(:only-of-type):after {
+                    height: 3px;
+                    top: 0;
+                    width: 50%;
+                }
+
+                #container ol.static-org-chart > li > ol > li:first-of-type:not(:only-of-type):after {
+                    left: 50%;
+                }
+
+                #container ol.static-org-chart > li > ol > li:last-of-type:not(:only-of-type):after {
+                    left: 0;
+                }
+
+                #container ol.static-org-chart > li > ol > li + li:not(:last-of-type):after {
+                    height: 3px;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                }
+
+        /* Styles for #first if used */
+        #container ol.static-org-chart #first > li > div {
+            height: 80px;
+            width: 150px;
+            color: #fff;
+            background-color: #003366; /* Match dark blue */
+        }
+
+            #container ol.static-org-chart #first > li > div > div {
+                width: 120px;
+                margin-left: auto;
+                margin-right: auto;
+                position: relative;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+}
+
+/* --- Additional responsive adjustments (Scoped) --- */
+@media (max-width: 768px) {
+    #container ol.static-org-chart {
+        padding: 25px 0; /* Adjusted padding */
+    }
+
+        #container ol.static-org-chart .staff_card {
+            width: 240px !important;
+            min-width: 240px !important;
+        }
+
+        #container ol.static-org-chart .staff_info {
+            height: 90px;
+            padding: 10px;
+        }
+
+        #container ol.static-org-chart .staff_image img {
+            width: 70px;
+            height: 70px;
+        }
+
+    #container .staff_details {
+        flex-direction: column; /* Stack vertically on smaller screens */
+        align-items: flex-start; /* Align to start on smaller screens */
+        gap: 5px; /* Reduce gap on smaller screens */
+    }
+}
+
+/* ===== END OF SCOPED STYLES ===== */
+
+.staff_details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+}
+
+    .staff_details:hover {
+        background: #e3eaff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.12);
+    }
+
+.dir-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0d6efd;
+    flex-shrink: 0;
+}
+
+.dir-photo-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .dir-photo-placeholder i {
+        color: white;
+        font-size: 18px;
+    }
+
+.staff_info_content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.staff_person_line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.staff_person {
+    font-weight: 600;
+    color: #212529;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+}
+
+.staff_ip {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.vulnerability_line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+}
+
+.vulnerability_label {
+    color: #495057;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+.vuln_badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+    .vuln_badge.hidden {
+        display: none;
+    }
+
+.vuln_critical {
+    background-color: #fee;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.vuln_high {
+    background-color: #fff3cd;
+    color: #fd7e14;
+    border: 1px solid #fd7e14;
+}
+
+.vuln_medium {
+    background-color: #fff9e6;
+    color: #ffc107;
+    border: 1px solid #ffc107;
+}
+
+.vuln_low {
+    background-color: #e7f5ff;
+    color: #0dcaf0;
+    border: 1px solid #0dcaf0;
+}
+
+/* hover arrow hint */
+.click-hint {
+    font-size: 0.7rem;
+    color: #0d6efd;
+    opacity: 0;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+.staff_details:hover .click-hint {
+    opacity: 1;
+}
+
+/* ══════════════════════════════════════
+                   SIDE PANEL
+                ══════════════════════════════════════ */
+#sideOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 50, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 9998;
+}
+
+    #sideOverlay.active {
+        display: block;
+    }
+
+#sidePanel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 380px;
+    max-width: 95vw;
+    background: #fff;
+    box-shadow: -8px 0 40px rgba(13, 110, 253, 0.18);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 16px 0 0 16px;
+    overflow: hidden;
+}
+
+    #sidePanel.open {
+        transform: translateX(0);
+    }
+
+/* Panel header */
+.sp-header {
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 55%, #42a5f5 100%);
+    padding: 20px 20px 20px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sp-header-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 15% 85%, rgba(255,255,255,0.07) 0%, transparent 50%), radial-gradient(circle at 85% 15%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.sp-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.18);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    font-size: 15px;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 2;
+}
+
+    .sp-close:hover {
+        background: rgba(255,255,255,0.3);
+        transform: rotate(90deg);
+    }
+
+.sp-dir-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.sp-dir-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.85);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+}
+
+.sp-dir-avatar-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255,255,255,0.6);
+    flex-shrink: 0;
+}
+
+    .sp-dir-avatar-placeholder i {
+        color: rgba(255,255,255,0.9);
+        font-size: 28px;
+    }
+
+.sp-dir-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-dir-role {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 3px;
+}
+
+.sp-dir-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sp-dir-dept {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sp-dir-ip {
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Section title strip */
+.sp-section-title {
+    padding: 13px 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6c757d;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    background: #fafbfc;
+}
+
+.sp-section-count {
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 99px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 7px;
+}
+
+/* Scrollable list */
+.sp-staff-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px 20px;
+}
+
+    .sp-staff-list::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sp-staff-list::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    .sp-staff-list::-webkit-scrollbar-thumb {
+        background: #c1c9d2;
+        border-radius: 99px;
+    }
+
+/* Member card */
+.sp-member-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #edf0f4;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    animation: cardSlideIn 0.3s ease both;
+}
+
+    .sp-member-card:hover {
+        background: #eef2ff;
+        transform: translateX(-3px);
+        box-shadow: 2px 4px 12px rgba(13,110,253,0.1);
+    }
+
+
+.sp-member-photo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0d6efd;
+    flex-shrink: 0;
+}
+
+.sp-member-placeholder {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .sp-member-placeholder i {
+        color: #fff;
+        font-size: 22px;
+    }
+
+.sp-member-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-member-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #1a1a2e;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sp-member-title {
+    font-size: 0.72rem;
+    color: #6c757d;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sp-member-badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.sp-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+/* Empty state */
+.sp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #adb5bd;
+    gap: 10px;
+    text-align: center;
+}
+
+    .sp-empty i {
+        font-size: 36px;
+    }
+
+    .sp-empty p {
+        font-size: 0.85rem;
+        margin: 0;
+    }

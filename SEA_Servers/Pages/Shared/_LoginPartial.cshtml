@@ -1,0 +1,113 @@
+﻿@using System.Security.Claims
+
+@{
+    // Retrieve the photo data and display name from ViewData (set in _Layout.cshtml)
+    var userPhotoBase64 = ViewData["UserPhotoBase64"] as string;
+    var userDisplayName = ViewData["UserDisplayName"] as string ?? User.FindFirst(ClaimTypes.Name)?.Value ?? User.Identity?.Name ?? "U";
+}
+
+<style>
+    .navbar-user-photo {
+        width: 24px; /* Reduced size */
+        height: 24px; /* Reduced size */
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        margin-right: 8px;
+    }
+
+    .navbar-user-initials {
+        width: 24px; /* Match the photo size */
+        height: 24px; /* Match the photo size */
+        border-radius: 50%;
+        background-color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 0.7rem; /* Reduced font size */
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        margin-right: 8px;
+    }
+
+    .navbar-custom .dropdown-item {
+        padding: 0.5rem 1rem;
+    }
+
+    .navbar-custom .dropdown-item-text {
+        padding: 0.5rem 1rem;
+    }
+</style>
+
+<ul class="navbar-nav ms-auto">
+    @* Check if the user is authenticated using the standard ClaimsPrincipal *@
+    @if (User?.Identity?.IsAuthenticated == true)
+    {
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                @if (!string.IsNullOrEmpty(userPhotoBase64) && userPhotoBase64.StartsWith("data:image"))
+                {
+                    <img src="@userPhotoBase64"
+                         alt="User Photo"
+                         class="navbar-user-photo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    @* Fallback initials (hidden by default) *@
+                    <div class="navbar-user-initials" style="display: none;">@userDisplayName.Substring(0, 1).ToUpper()</div>
+                }
+                else if (!string.IsNullOrEmpty(userPhotoBase64))
+                {
+                    @* Fallback if it's a path (unlikely with current setup, but possible) *@
+                    <img src="@userPhotoBase64"
+                         alt="User Photo"
+                         class="navbar-user-photo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    @* Fallback initials (hidden by default) *@
+                    <div class="navbar-user-initials" style="display: none;">@userDisplayName.Substring(0, 1).ToUpper()</div>
+                }
+                else
+                {
+                    @* Display initials if no photo *@
+                    <div class="navbar-user-initials">@userDisplayName.Substring(0, 1).ToUpper()</div>
+                }
+                @* Optionally, display the username next to the photo *@
+                @* <span class="d-none d-md-inline ms-1">@userDisplayName</span> *@
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><span class="dropdown-item-text text-muted small">@userDisplayName</span></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-person-circle me-2"></i>Profile
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-gear me-2"></i>Settings
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form class="form-inline" asp-page="/Account/Logout" method="post">
+                        <button type="submit" class="dropdown-item">
+                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="" asp-page="/Account/Login">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Login
+            </a>
+        </li>
+        @* Uncomment the Register link if you have a registration page
+        <li class="nav-item">
+            <a class="nav-link" asp-area="" asp-page="/Account/Register">Register</a>
+        </li>
+        *@
+    }
+</ul>

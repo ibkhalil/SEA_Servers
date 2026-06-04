@@ -1,0 +1,78 @@
+﻿@page
+@model SEA_Servers.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+    // Ensure ~/Pages/Shared/_AccountLayout.cshtml exists, or adjust the path/use a default layout
+    Layout = "~/Pages/Shared/_AccountLayout.cshtml";
+}
+
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">Login</h2>
+
+        @* Display general error messages *@
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">
+                @Model.ErrorMessage
+            </div>
+        }
+        @* Display alert messages *@
+        @if (!string.IsNullOrEmpty(Model.AlertMessage))
+        {
+            <div class="alert alert-info" role="alert">
+                @Model.AlertMessage
+            </div>
+        }
+        @* Fallback for model state errors *@
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form method="post">
+            @* Ensure request verification token is included *@
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @* Label for Username - can be 'Email' or 'Username' based on your LDAP setup *@
+                <label asp-for="Username" class="form-label">Username</label>
+                <input asp-for="Username" class="form-control" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" type="password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            @*
+                If you add a "Remember Me" checkbox to your Login.cshtml.cs InputModel,
+                uncomment and adjust this section.
+                <div class="mb-3 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+            *@
+            @*
+                If you implement a Forgot Password feature, adjust the link path.
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <a asp-page="/Account/ForgotPassword" class="text-decoration-none small">
+                        Forgot password?
+                    </a>
+                </div>
+            *@
+            <input type="submit" value="Login" class="btn btn-success w-100 p-2" />
+            <div class="text-center mt-3">
+                @* Adjust the 'Back' link path as needed *@
+                <a asp-page="/Index" class="text-decoration-none">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        // Ensure this partial exists and contains client-side validation scripts (e.g., jQuery Validate)
+        // This is typically found in Views/Shared/_ValidationScriptsPartial.cshtml or Pages/Shared/_ValidationScriptsPartial.cshtml
+        // It should include scripts like jquery.validate.min.js and jquery.validate.unobtrusive.min.js
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,23 @@
+﻿@page
+@model SEA_Servers.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Logout";
+    Layout = "~/Pages/Shared/_AccountLayout.cshtml"; // Ensure this layout is correct
+    // Layout = "_Layout"; // Or use your main layout if _AccountLayout doesn't exist or isn't suitable
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Logout</h2>
+                </div>
+                <div class="card-body">
+                    <p>You have been successfully logged out.</p>
+                    <p><a href="@Url.Page("/Index")">Return to Home</a></p> @* Fallback link *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

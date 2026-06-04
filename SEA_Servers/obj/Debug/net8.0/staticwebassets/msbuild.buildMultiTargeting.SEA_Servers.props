@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\SEA_Servers.props" />
+</Project>

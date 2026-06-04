@@ -1,0 +1,770 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Organization Chart";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/org-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Success!</strong> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div id="wrapper">
+    <div id="container">
+        <ol class="static-org-chart">
+            <li>
+                <!-- VP -->
+                <div class="staff_card">
+                    <div class="staff_title">Service Excellence &amp; Assurance</div>
+                    <div class="staff_info">
+                        <div class="staff_image"><img src="~/images/mmalbadrani.jpg" class="card-img-top" /></div>
+                        <div class="staff_name_container">
+                            <div class="staff_name_label">VP</div>
+                            <div class="staff_name">Mr. Mohammed Albadrani</div>
+                        </div>
+                    </div>
+                </div>
+
+                <ol id="second">
+
+                    <!-- ── Service Operation Center (Badr Alshewair) ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">Service Operation Center</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/bshewair.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Badr Alshewair</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alanizi" data-name="Ahmad H. Alanizi"
+                             data-ip="21" data-dept="Service Operation Center" data-photo="~/images/ahhalanizi.jpg">
+                            <img src="~/images/ahhalanizi.jpg" class="dir-photo" alt="Ahmad H. Alanizi"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Ahmad H. Alanizi</span>
+                                    <span class="staff_ip">(IP: 21)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-albeshri" data-name="Abdulaziz S. Albeshri"
+                             data-ip="21" data-dept="Service Operation Center" data-photo="~/images/abeshrei.jpg">
+                            <img src="~/images/abeshrei.jpg" class="dir-photo" alt="Abdulaziz S. Albeshri"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdulaziz S. Albeshri</span>
+                                    <span class="staff_ip">(IP: 21)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                        <!--
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alzahrani-k" data-name="Khaled A. Alzahrani"
+                             data-ip="21" data-dept="Service Operation Center" data-photo="~/images/aalzahranic.jpg">
+                            <img src="~/images/aalzahranic.jpg" class="dir-photo" alt="Khaled A. Alzahrani"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Khaled A. Alzahrani</span>
+                                    <span class="staff_ip">(IP: 21)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>-->
+                    </li>
+
+                    <!-- ── Service Operation Center (Mohammed A. AlDamigh) ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">Service Operation Center</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/mdamigh.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Mohammed A. AlDamigh</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alsulaimi" data-name="Khalid A. Alsulaimi"
+                             data-ip="21" data-dept="Service Operation Center" data-photo="~/images/Kslimi.jpg">
+                            <img src="~/images/Kslimi.jpg" class="dir-photo" alt="Khalid A. Alsulaimi"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Khalid A. Alsulaimi</span>
+                                    <span class="staff_ip">(IP: 21)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alsadon" data-name="Bader A. Alsadon"
+                             data-ip="21" data-dept="Service Operation Center" data-photo="~/images/bsadon.jpg">
+                            <img src="~/images/bsadon.jpg" class="dir-photo" alt="Bader A. Alsadon"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Bader A. Alsadon</span>
+                                    <span class="staff_ip">(IP: 21)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                    </li>
+
+                    <!-- ── Network Operation Center ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">Network Operation Center</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/malzaaidi.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Mohammed Alzaaidi</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alsaleem" data-name="Waleed AlSaleem"
+                             data-ip="10,294" data-dept="Network Operation Center" data-photo="~/images/wsaliem.jpg">
+                            <img src="~/images/wsaliem.jpg" class="dir-photo" alt="Waleed AlSaleem"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Waleed AlSaleem</span>
+                                    <span class="staff_ip">(IP: 10,294)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-sanger" data-name="Ali H Sanger"
+                             data-ip="4" data-dept="Network Operation Center" data-photo="~/images/asenger.jpg">
+                            <img src="~/images/asenger.jpg" class="dir-photo" alt="Ali H Sanger"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Ali H Sanger</span>
+                                    <span class="staff_ip">(IP: 4)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alkhowaiter" data-name="Hesham M. Alkhowaiter"
+                             data-ip="4" data-dept="Network Operation Center" data-photo="~/images/hkhowaiter.jpg">
+                            <img src="~/images/hkhowaiter.jpg" class="dir-photo" alt="Hesham M. Alkhowaiter"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Hesham M. Alkhowaiter</span>
+                                    <span class="staff_ip">(IP: 4)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                    </li>
+
+                    <!-- ── IT Operation Center ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">IT Operation Center</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/malsalahi.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Mohammed Alsalahi</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-aldosari" data-name="Abdullah A Aldosari"
+                             data-ip="2,292" data-dept="IT Operation Center" data-photo="~/images/aaldosariy.jpg">
+                            <img src="~/images/aaldosariy.jpg" class="dir-photo" alt="Abdullah A Aldosari"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdullah A Aldosari</span>
+                                    <span class="staff_ip">(IP: 2,292)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-aldawish" data-name="Abdulrahman S Aldawish"
+                             data-ip="1,468" data-dept="IT Operation Center" data-photo="~/images/asaldawish.jpg">
+                            <img src="~/images/asaldawish.jpg" class="dir-photo" alt="Abdulrahman S Aldawish"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdulrahman S Aldawish</span>
+                                    <span class="staff_ip">(IP: 1,468)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alnghimshi" data-name="Ibrahim A Alnghimshi"
+                             data-ip="1,902" data-dept="IT Operation Center" data-photo="~/images/inghimshi.jpg">
+                            <img src="~/images/inghimshi.jpg" class="dir-photo" alt="Ibrahim A Alnghimshi"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Ibrahim A Alnghimshi</span>
+                                    <span class="staff_ip">(IP: 1,902)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alharbi-t" data-name="Tariq O Alharbi"
+                             data-ip="1,306" data-dept="IT Operation Center" data-photo="~/images/taoalharbi.jpg">
+                            <img src="~/images/taoalharbi.jpg" class="dir-photo" alt="Tariq O Alharbi"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Tariq O Alharbi</span>
+                                    <span class="staff_ip">(IP: 1,306)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                    </li>
+
+                    <!-- ── Field Operation Center ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">Field Operation Center</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/myagoub.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Majed S. Alyagoub</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alqahtani-h" data-name="Hasan F AlQahtani"
+                             data-ip="2" data-dept="Field Operation Center" data-photo="~/images/hfqahtani.jpg">
+                            <img src="~/images/hfqahtani.jpg" class="dir-photo" alt="Hasan F AlQahtani"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Hasan F AlQahtani</span>
+                                    <span class="staff_ip">(IP: 2)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alsamhan" data-name="Abdullah R. Alsamhan"
+                             data-ip="2" data-dept="Field Operation Center" data-photo="~/images/asamhaan.jpg">
+                            <img src="~/images/asamhaan.jpg" class="dir-photo" alt="Abdullah R. Alsamhan"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdullah R. Alsamhan</span>
+                                    <span class="staff_ip">(IP: 2)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alhazmi" data-name="Omar M. Alhazmi"
+                             data-ip="2" data-dept="Field Operation Center" data-photo="~/images/aomalhazmi.jpg">
+                            <img src="~/images/aomalhazmi.jpg" class="dir-photo" alt="Omar M. Alhazmi"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Omar M. Alhazmi</span>
+                                    <span class="staff_ip">(IP: 2)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                    </li>
+
+                    <!-- ── Service Performance & Optimization ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">Service Performance &amp; Optimization</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/yalgaihab.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Yahya A AlGaihab</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-habis" data-name="Abdullah M Habis"
+                             data-ip="179" data-dept="Service Performance & Optimization" data-photo="~/images/ahabis.jpg">
+                            <img src="~/images/ahabis.jpg" class="dir-photo" alt="Abdullah M Habis"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdullah M Habis</span>
+                                    <span class="staff_ip">(IP: 179)</span>
+                                </div>
+                                <div class="vulnerability_line">
+                                    <span class="vulnerability_label">Vulnerability:</span>
+                                    <span class="vuln_badge vuln_medium">Medium: 166</span>
+                                    <span class="vuln_badge vuln_low">Low: 1,774</span>
+                                </div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alburaidi" data-name="Abdulrahman A Alburaidi"
+                             data-ip="5" data-dept="Service Performance & Optimization" data-photo="~/images/abaalburaidi.jpg">
+                            <img src="~/images/abaalburaidi.jpg" class="dir-photo" alt="Abdulrahman A Alburaidi"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdulrahman A Alburaidi</span>
+                                    <span class="staff_ip">(IP: 5)</span>
+                                </div>
+                                <div class="vulnerability_line">
+                                    <span class="vulnerability_label">Vulnerability:</span>
+                                    <span class="vuln_badge vuln_medium">Medium: 163</span>
+                                    <span class="vuln_badge vuln_low">Low: 440</span>
+                                </div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-badeghaish" data-name="Fahad M Badeghaish"
+                             data-ip="163" data-dept="Service Performance & Optimization" data-photo="~/images/fbadeghaish.jpg">
+                            <img src="~/images/fbadeghaish.jpg" class="dir-photo" alt="Fahad M Badeghaish"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Fahad M Badeghaish</span>
+                                    <span class="staff_ip">(IP: 163)</span>
+                                </div>
+                                <div class="vulnerability_line">
+                                    <span class="vulnerability_label">Vulnerability:</span>
+                                    <span class="vuln_badge vuln_high">High: 9</span>
+                                    <span class="vuln_badge vuln_medium">Medium: 135</span>
+                                    <span class="vuln_badge vuln_low">Low: 746</span>
+                                </div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-altoub" data-name="Sultan A Altoub"
+                             data-ip="9" data-dept="Service Performance & Optimization" data-photo="~/images/suaaltoub.jpg">
+                            <img src="~/images/suaaltoub.jpg" class="dir-photo" alt="Sultan A Altoub"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Sultan A Altoub</span>
+                                    <span class="staff_ip">(IP: 9)</span>
+                                </div>
+                                <div class="vulnerability_line">
+                                    <span class="vulnerability_label">Vulnerability:</span>
+                                    <span class="vuln_badge vuln_low">Low: 7</span>
+                                </div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alqahtani-m" data-name="Mohammad M. Alqahtani"
+                             data-ip="9" data-dept="Service Performance & Optimization" data-photo="~/images/mmgahtani.jpg">
+                            <img src="~/images/mmgahtani.jpg" class="dir-photo" alt="Mohammad M. Alqahtani"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Mohammad M. Alqahtani</span>
+                                    <span class="staff_ip">(IP: 9)</span>
+                                </div>
+                                <div class="vulnerability_line">
+                                    <span class="vulnerability_label">Vulnerability:</span>
+                                    <span class="vuln_badge vuln_low">Low: 7</span>
+                                </div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                    </li>
+
+                    <!-- ── Technical Facility Management ── -->
+                    <li>
+                        <div class="staff_card">
+                            <div class="staff_title">Technical Facility Management</div>
+                            <div class="staff_info">
+                                <div class="staff_image"><img src="~/images/fahotaibi.jpg" class="card-img-top" /></div>
+                                <div class="staff_name_container">
+                                    <div class="staff_name_label">GM</div>
+                                    <div class="staff_name">Mr. Fahad A Alotaibi</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alhagbani" data-name="Abdulmohsin I Alhagbani"
+                             data-ip="16" data-dept="Technical Facility Management" data-photo="~/images/ahagbani.jpg">
+                            <img src="~/images/ahagbani.jpg" class="dir-photo" alt="Abdulmohsin I Alhagbani"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Abdulmohsin I Alhagbani</span>
+                                    <span class="staff_ip">(IP: 16)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-alqahtani-n" data-name="Nasser A. Ali Alqahtani"
+                             data-ip="16" data-dept="Technical Facility Management" data-photo="~/images/nkhalis.jpg">
+                            <img src="~/images/nkhalis.jpg" class="dir-photo" alt="Nasser A. Ali Alqahtani"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Nasser A. Ali Alqahtani</span>
+                                    <span class="staff_ip">(IP: 16)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+
+                        <div class="staff_details" onclick="openSidePanel(this)"
+                             data-dir-id="dir-aleisa" data-name="Omar M. Aleisa"
+                             data-ip="16" data-dept="Technical Facility Management" data-photo="~/images/oeisa.jpg">
+                            <img src="~/images/oeisa.jpg" class="dir-photo" alt="Omar M. Aleisa"
+                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                            <div class="dir-photo-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>
+                            <div class="staff_info_content">
+                                <div class="staff_person_line">
+                                    <span class="staff_person">Omar M. Aleisa</span>
+                                    <span class="staff_ip">(IP: 16)</span>
+                                </div>
+                                <div class="vulnerability_line"></div>
+                            </div>
+                            <span class="click-hint"><i class="bi bi-layout-sidebar-reverse"></i></span>
+                        </div>
+                    </li>
+
+                </ol>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SIDE PANEL HTML
+══════════════════════════════════════ -->
+<div id="sideOverlay" onclick="closeSidePanel()"></div>
+
+<div id="sidePanel">
+    <div class="sp-header">
+        <div class="sp-header-pattern"></div>
+        <button class="sp-close" onclick="closeSidePanel()"><i class="bi bi-x-lg"></i></button>
+        <div class="sp-dir-row">
+            <img id="spDirPhoto" src="" alt="" class="sp-dir-avatar"
+                 onerror="this.style.display='none';document.getElementById('spDirPhotoPlaceholder').style.display='flex';" />
+            <div id="spDirPhotoPlaceholder" class="sp-dir-avatar-placeholder" style="display:none;">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="sp-dir-info">
+                <div class="sp-dir-role">Director</div>
+                <div class="sp-dir-name" id="spDirName">—</div>
+                <div class="sp-dir-dept" id="spDirDept">—</div>
+            </div>
+        </div>
+        <div class="sp-dir-ip"><i class="bi bi-hdd-network"></i>&nbsp;IP: <span id="spDirIp">—</span></div>
+    </div>
+
+    <div class="sp-section-title">
+        <i class="bi bi-people-fill"></i>
+        Section Staff
+        <span class="sp-section-count" id="spCount">0</span>
+    </div>
+
+    <div class="sp-staff-list" id="spStaffList"></div>
+</div>
+
+@section Scripts {
+    <script>
+        /*
+        ╔══════════════════════════════════════════════════════════════════╗
+        ║  SECTION STAFF DATA — fill in real names, titles & photo paths  ║
+        ║                                                                  ║
+        ║  Each key matches a data-dir-id on a .staff_details div.        ║
+        ║  Each member object:                                             ║
+        ║    name   : "Full Name"                                          ║
+        ║    title  : "Job Title"                                          ║
+        ║    photo  : "/images/filename.jpg"  (use "" for icon fallback)  ║
+        ║    badges : [ { text: "Label", cls: "vuln_critical|high|       ║
+        ║                                      medium|low" } ]            ║
+        ╚══════════════════════════════════════════════════════════════════╝
+        */
+        const sectionStaffData = {
+
+            "dir-alanizi": [
+                { name: "Member Name 1", title: "Section Head",      photo: "", badges: [] },
+                { name: "Member Name 2", title: "Senior Specialist", photo: "", badges: [] },
+                { name: "Member Name 3", title: "Specialist",        photo: "", badges: [] }
+            ],
+
+            "dir-albeshri": [
+                { name: "Member Name 1", title: "Section Head",  photo: "", badges: [] },
+                { name: "Member Name 2", title: "Specialist",    photo: "", badges: [] }
+            ],
+
+            "dir-alzahrani-k": [
+                { name: "Member Name 1", title: "Section Head",      photo: "", badges: [] },
+                { name: "Member Name 2", title: "Senior Specialist", photo: "", badges: [] }
+            ],
+
+            "dir-alsulaimi": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "Specialist",   photo: "", badges: [] }
+            ],
+
+            "dir-alsadon": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "Specialist",   photo: "", badges: [] }
+            ],
+
+            "dir-alsaleem": [
+                { name: "Member Name 1", title: "Section Head",    photo: "", badges: [] },
+                { name: "Member Name 2", title: "Network Engineer", photo: "", badges: [] },
+                { name: "Member Name 3", title: "Network Engineer", photo: "", badges: [] }
+            ],
+
+            "dir-sanger": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "Engineer",     photo: "", badges: [] }
+            ],
+
+            "dir-alkhowaiter": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "Engineer",     photo: "", badges: [] }
+            ],
+
+            "dir-aldosari": [
+                { name: "Member Name 1", title: "Section Head",   photo: "", badges: [] },
+                { name: "Member Name 2", title: "IT Engineer",     photo: "", badges: [] },
+                { name: "Member Name 3", title: "Systems Analyst", photo: "", badges: [] }
+            ],
+
+            "dir-aldawish": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "IT Engineer",  photo: "", badges: [] }
+            ],
+
+            "dir-alnghimshi": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "IT Engineer",  photo: "", badges: [] },
+                { name: "Member Name 3", title: "Analyst",      photo: "", badges: [] }
+            ],
+
+            "dir-alharbi-t": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "IT Engineer",  photo: "", badges: [] }
+            ],
+
+            "dir-alqahtani-h": [
+                { name: "Member Name 1", title: "Section Head",     photo: "", badges: [] },
+                { name: "Member Name 2", title: "Field Technician", photo: "", badges: [] }
+            ],
+
+            "dir-alsamhan": [
+                { name: "Member Name 1", title: "Section Head",     photo: "", badges: [] },
+                { name: "Member Name 2", title: "Field Technician", photo: "", badges: [] }
+            ],
+
+            "dir-alhazmi": [
+                { name: "Member Name 1", title: "Section Head",     photo: "", badges: [] },
+                { name: "Member Name 2", title: "Field Technician", photo: "", badges: [] }
+            ],
+
+            "dir-habis": [
+                { name: "Member Name 1", title: "Section Head",         photo: "", badges: [{ text: "Medium: 166", cls: "vuln_medium" }] },
+                { name: "Member Name 2", title: "Performance Analyst",  photo: "", badges: [] },
+                { name: "Member Name 3", title: "Optimization Engineer",photo: "", badges: [] }
+            ],
+
+            "dir-alburaidi": [
+                { name: "Member Name 1", title: "Section Head",        photo: "", badges: [] },
+                { name: "Member Name 2", title: "Performance Analyst", photo: "", badges: [] }
+            ],
+
+            "dir-badeghaish": [
+                { name: "Member Name 1", title: "Section Head",          photo: "", badges: [{ text: "High: 9", cls: "vuln_high" }] },
+                { name: "Member Name 2", title: "Optimization Engineer",  photo: "", badges: [] },
+                { name: "Member Name 3", title: "Analyst",               photo: "", badges: [] }
+            ],
+
+            "dir-altoub": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "Specialist",   photo: "", badges: [] }
+            ],
+
+            "dir-alqahtani-m": [
+                { name: "Member Name 1", title: "Section Head", photo: "", badges: [] },
+                { name: "Member Name 2", title: "Specialist",   photo: "", badges: [] }
+            ],
+
+            "dir-alhagbani": [
+                { name: "Member Name 1", title: "Section Head",      photo: "", badges: [] },
+                { name: "Member Name 2", title: "Facility Engineer", photo: "", badges: [] },
+                { name: "Member Name 3", title: "Technician",        photo: "", badges: [] }
+            ],
+
+            "dir-alqahtani-n": [
+                { name: "Member Name 1", title: "Section Head",      photo: "", badges: [] },
+                { name: "Member Name 2", title: "Facility Engineer", photo: "", badges: [] }
+            ],
+
+            "dir-aleisa": [
+                { name: "Member Name 1", title: "Section Head",      photo: "", badges: [] },
+                { name: "Member Name 2", title: "Facility Engineer", photo: "", badges: [] }
+            ]
+        };
+
+        /* ── Open side panel ── */
+        function openSidePanel(el) {
+            const dirId = el.dataset.dirId;
+            const name  = el.dataset.name  || '—';
+            const ip    = el.dataset.ip    || '—';
+            const dept  = el.dataset.dept  || '—';
+            const photo = el.dataset.photo || '';
+
+            // DIR header
+            const photoEl = document.getElementById('spDirPhoto');
+            const phEl    = document.getElementById('spDirPhotoPlaceholder');
+            photoEl.src = photo; photoEl.alt = name;
+            photoEl.style.display = ''; phEl.style.display = 'none';
+            document.getElementById('spDirName').textContent = name;
+            document.getElementById('spDirDept').textContent = dept;
+            document.getElementById('spDirIp').textContent   = ip;
+
+            // Render section members
+            const members = sectionStaffData[dirId] || [];
+            document.getElementById('spCount').textContent = members.length;
+            const list = document.getElementById('spStaffList');
+
+            if (members.length === 0) {
+                list.innerHTML = `
+                    <div class="sp-empty">
+                        <i class="bi bi-people"></i>
+                        <p>No section staff configured yet.<br>
+                           Add entries to <code>sectionStaffData["${dirId}"]</code> in the script.</p>
+                    </div>`;
+            } else {
+                list.innerHTML = members.map((m, i) => {
+                    const delay      = i * 55;
+                    const badgesHtml = (m.badges || [])
+                        .map(b => `<span class="sp-badge vuln_badge ${b.cls}">${b.text}</span>`)
+                        .join('');
+                    const avatarHtml = m.photo
+                        ? `<img src="${m.photo}" class="sp-member-photo" alt="${m.name}"
+                               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                           <div class="sp-member-placeholder" style="display:none;"><i class="bi bi-person-fill"></i></div>`
+                        : `<div class="sp-member-placeholder"><i class="bi bi-person-fill"></i></div>`;
+
+                    return `
+                    <div class="sp-member-card" style="animation-delay:${delay}ms">
+                        ${avatarHtml}
+                        <div class="sp-member-info">
+                            <div class="sp-member-name">${m.name}</div>
+                            <div class="sp-member-title">${m.title}</div>
+                            ${badgesHtml ? `<div class="sp-member-badges">${badgesHtml}</div>` : ''}
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            document.getElementById('sideOverlay').classList.add('active');
+            document.getElementById('sidePanel').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        /* ── Close side panel ── */
+        function closeSidePanel() {
+            document.getElementById('sideOverlay').classList.remove('active');
+            document.getElementById('sidePanel').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidePanel(); });
+    </script>
+}

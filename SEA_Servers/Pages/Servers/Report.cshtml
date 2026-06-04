@@ -1,0 +1,106 @@
+﻿@page
+@model SEA_Servers.Pages.Servers.ReportModel
+@{
+    ViewData["Title"] = "SEA Servers Report";
+}
+
+<h2 class="text-center mb-4">@ViewData["Title"]</h2>
+
+<form method="get" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <label for="filterGd" class="form-label">Filter by GD:</label>
+            <select class="form-select" id="filterGd" name="gd">
+                <option value="">All GDs</option>
+                @foreach (var item in Model.UniqueGDs)
+                {
+                    <option value="@item" selected="@(item == Model.CurrentFilterGD ? "selected" : null)">@item</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="filterDir" class="form-label">Filter by DIR:</label>
+            <select class="form-select" id="filterDir" name="dir">
+                <option value="">All DIRs</option>
+                @foreach (var item in Model.UniqueDIRs)
+                {
+                    <option value="@item" selected="@(item == Model.CurrentFilterDIR ? "selected" : null)">@item</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="filterSm" class="form-label">Filter by SM:</label>
+            <select class="form-select" id="filterSm" name="sm">
+                <option value="">All SMs</option>
+                @foreach (var item in Model.UniqueSMs)
+                {
+                    <option value="@item" selected="@(item == Model.CurrentFilterSM ? "selected" : null)">@item</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Filter</button>
+            <a class="btn btn-secondary" asp-page="./Report">Clear</a>
+        </div>
+    </div>
+</form>
+
+<!-- ➤ Alert Banner for Unassigned Servers -->
+@if (Model.UnassignedServerCount > 0)
+{
+    <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewBox="0 0 16 16">
+            <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+        </svg>
+        <div>
+            <strong>Unassigned Servers:</strong> @Model.UnassignedServerCount servers are not assigned to any section or owner.
+        </div>
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>GD</th>
+                <th>DIR</th>
+                <th>SM</th>
+                <th>Server Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.ReportData != null && Model.ReportData.Any())
+            {
+                @foreach (var item in Model.ReportData)
+                {
+                    var isUnassignedRow = item.GD == "No Owner" && item.DIR == "No Owner" && item.SM == "No Owner";
+                    <tr class="@(isUnassignedRow ? "table-warning" : "")">
+                        <td>@item.GD</td>
+                        <td>@item.DIR</td>
+                        <td>@item.SM</td>
+                        <td>@item.Count</td>
+                    </tr>
+                }
+                <tr class="table-info fw-bold">
+                    <td colspan="3" class="text-end">Total Count:</td>
+                    <td>@Model.ReportData.Sum(r => r.Count)</td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">No data found for the selected filters.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('filterGd').addEventListener('change', function () {
+            document.getElementById('filterDir').value = '';
+            document.getElementById('filterSm').value = '';
+        });
+    </script>
+}

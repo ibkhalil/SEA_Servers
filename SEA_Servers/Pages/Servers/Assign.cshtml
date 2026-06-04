@@ -1,0 +1,228 @@
+﻿@page
+@model SEA_Servers.Pages.Servers.AssignModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
+@{
+    var token = Antiforgery.GetAndStoreTokens(HttpContext).RequestToken;
+    ViewData["Title"] = "Assign Server";
+}
+
+<!-- Anti-forgery token -->
+<meta name="RequestVerificationToken" content="@token" />
+
+<h2 class="text-center mb-4">Assign Server to Section</h2>
+
+<div class="alert alert-info">
+    <strong>Your Team:</strong><br />
+    <strong>GD:</strong> <span>@ViewData["UserGD"]</span><br />
+    <strong>DIR:</strong> <span>@ViewData["UserDIR"]</span><br />
+    <strong>SM:</strong> <span>@ViewData["UserSM"]</span>
+</div>
+
+<!-- Export Buttons Section -->
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h6 class="mb-0"><i class="bi bi-download"></i> Export Unassigned Servers</h6>
+            </div>
+            <div class="card-body py-2">
+                <button type="button" class="btn btn-success btn-sm me-2" id="exportCsv">
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-success btn-sm me-2" id="exportExcel">
+                    <i class="bi bi-file-earmark-excel"></i> Export Excel
+                </button>
+                <button type="button" class="btn btn-info btn-sm" id="printTable">
+                    <i class="bi bi-printer"></i> Print
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Unassigned Servers</h5>
+    </div>
+    <div class="card-body">
+        <table id="unassignedTable" class="table table-striped w-100">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>SEA IP</th>
+                    <th>Applications</th>
+                    <th>Type</th>
+                    <th>Modified</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Load jQuery first -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- DataTables CSS and JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.bootstrap5.css" />
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+
+    <!-- Only add XLSX for Excel export - load after DataTable works -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script>
+        var table; // Global table variable
+
+        $(document).ready(function () {
+            console.log("Page loaded, initializing DataTable...");
+
+            // Use your EXACT original working configuration
+            table = $('#unassignedTable').DataTable({
+                processing: true,
+                serverSide: false,
+                ajax: {
+                    url: '?handler=UnassignedServers',
+                    type: 'GET',
+                    dataSrc: function (json) {
+                        console.log('AJAX Response:', json);
+
+                        // Ensure data is array
+                        if (!json || !Array.isArray(json.data)) {
+                            console.error('Invalid data format');
+                            return [];
+                        }
+
+                        return json.data;
+                    },
+                    error: function (xhr, status, err) {
+                        console.error('AJAX Error:', status, err);
+                        alert('Failed to load servers: ' + xhr.status);
+                    }
+                },
+                columns: [
+                    { data: 'Id', className: 'text-center' },
+                    { data: 'SEA_IP', className: 'text-center' },
+                    { data: 'SEA_APPLICATIONS' },
+                    { data: 'ServerType' },
+                    { data: 'ModifiedDate' },
+                    {
+                        data: null,
+                        render: function (data, type) {
+                            if (type !== 'display') return '';
+                            return '<button type="button" class="btn btn-sm btn-success btn-assign" ' +
+                                   'data-id="' + data.Id + '">' +
+                                   'Assign' +
+                                   '</button>';
+                        },
+                        orderable: false,
+                        className: 'text-center'
+                    }
+                ],
+                pageLength: 25,
+                responsive: true,
+                language: {
+                    emptyTable: "No unassigned servers found. Set SectionId = NULL in the database.",
+                    processing: "Loading servers..."
+                }
+            });
+
+            // Wait for table to load before adding export handlers
+            table.on('init.dt', function() {
+                console.log('DataTable initialized, adding export handlers...');
+
+                // Simple export handlers - added after table works
+                $('#exportCsv').click(function() {
+                    exportToCsv();
+                });
+
+                $('#exportExcel').click(function() {
+                    exportToExcel();
+                });
+
+                $('#printTable').click(function() {
+                    window.print();
+                });
+            });
+
+            // Simple export functions
+            function exportToCsv() {
+                if (!table) return;
+                var data = table.rows().data().toArray();
+                var csv = 'ID,SEA IP,Applications,Type,Modified Date\\n';
+
+                data.forEach(function(row) {
+                    csv += row.Id + ',' +
+                           '"' + (row.SEA_IP || '') + '",' +
+                           '"' + (row.SEA_APPLICATIONS || '') + '",' +
+                           '"' + (row.ServerType || '') + '",' +
+                           '"' + (row.ModifiedDate || '') + '"\\n';
+                });
+
+                var blob = new Blob([csv], { type: 'text/csv' });
+                var url = window.URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'Unassigned_Servers.csv';
+                a.click();
+                window.URL.revokeObjectURL(url);
+            }
+
+            function exportToExcel() {
+                if (!table || typeof XLSX === 'undefined') return;
+                var data = table.rows().data().toArray();
+                var exportData = [];
+
+                data.forEach(function(row) {
+                    exportData.push({
+                        'ID': row.Id,
+                        'SEA IP': row.SEA_IP || '',
+                        'Applications': row.SEA_APPLICATIONS || '',
+                        'Type': row.ServerType || '',
+                        'Modified Date': row.ModifiedDate || ''
+                    });
+                });
+
+                var ws = XLSX.utils.json_to_sheet(exportData);
+                var wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Unassigned Servers');
+                XLSX.writeFile(wb, 'Unassigned_Servers.xlsx');
+            }
+
+            // Your original assign functionality - UNCHANGED
+            $('#unassignedTable').on('click', '.btn-assign', function () {
+                var serverId = $(this).data('id');
+                console.log('Assign button clicked for server ID:', serverId);
+
+                if (confirm('Assign this server to your section?')) {
+                    assignServer(serverId);
+                }
+            });
+
+            function assignServer(serverId) {
+                $.ajax({
+                    url: '?handler=AssignServer',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ serverId: serverId }),
+                    headers: {
+                        'RequestVerificationToken': document.querySelector('meta[name="RequestVerificationToken"]').content
+                    },
+                    success: function (res) {
+                        if (res.success) {
+                            alert(res.message);
+                            table.ajax.reload(); // Refresh table
+                        } else {
+                            alert('Error: ' + res.error);
+                        }
+                    },
+                    error: function (xhr) {
+                        alert('Network error: ' + xhr.status);
+                    }
+                });
+            }
+        });
+    </script>
+}
